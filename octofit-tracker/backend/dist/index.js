@@ -35,6 +35,7 @@ mongoose_1.default
     console.log('Connected to MongoDB');
     app.listen(port, () => {
         console.log(`Backend listening on port ${port}`);
+        console.log(`API base URL: ${baseUrl}`);
     });
 })
     .catch((error) => {
