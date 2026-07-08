@@ -1,0 +1,36 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import usersRouter from './routes/users';
+import teamsRouter from './routes/teams';
+import activitiesRouter from './routes/activities';
+
+const app = express();
+const port = process.env.PORT || 8000;
+const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
+
+app.use(express.json());
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', message: 'OctoFit Tracker API is running' });
+});
+
+app.use('/api/users', usersRouter);
+app.use('/api/teams', teamsRouter);
+app.use('/api/activities', activitiesRouter);
+
+app.get('/', (_req, res) => {
+  res.send('OctoFit Tracker backend');
+});
+
+mongoose
+  .connect(mongoUri)
+  .then(() => {
+    console.log('Connected to MongoDB');
+    app.listen(port, () => {
+      console.log(`Backend listening on port ${port}`);
+    });
+  })
+  .catch((error) => {
+    console.error('MongoDB connection error:', error);
+    process.exit(1);
+  });
